@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Cadastro de recurso')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Cadastro de recurso</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <form class="campos" method="post" th:object="${form}"
+          th:action="${form.id == null} ? @{/recursos} : @{/recursos/{id}(id=${form.id})}">
+        <input th:if="${form.id != null}" type="hidden" name="_method" value="PUT">
+        <ul th:replace="~{layout :: erros}"></ul>
+        <label>Descrição <input th:field="*{descricao}" maxlength="160" required></label>
+        <label>Tipo
+            <select th:field="*{tipo}" required>
+                <option value="">Selecione</option>
+                <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.rotulo}"></option>
+            </select>
+        </label>
+        <div class="acoes"><button>Salvar</button> <a th:href="@{/recursos}">Voltar</a></div>
+    </form>
+</main>
+</body>
+</html>

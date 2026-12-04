@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Recursos')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Recursos</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <p>Ordenados pela quantidade de reservas não canceladas, da maior para a menor.</p>
+    <a class="botao" th:href="@{/recursos/novo}">Novo recurso</a>
+    <p th:if="${#lists.isEmpty(itens)}">Nenhum registro cadastrado.</p>
+    <div class="tabela" th:unless="${#lists.isEmpty(itens)}">
+        <table>
+            <thead><tr><th scope="col">Descrição</th><th scope="col">Tipo</th><th scope="col">Ações</th></tr></thead>
+            <tbody>
+                <tr th:each="item : ${itens}">
+                    <td th:text="${item.descricao}"></td>
+                    <td th:text="${item.tipo.rotulo}"></td>
+                    <td class="acoes">
+                        <a th:href="@{/recursos/editar/{id}(id=${item.id})}">Editar</a>
+                        <form th:action="@{/recursos/{id}(id=${item.id})}" method="post"
+                              onsubmit="return confirm('Confirma a exclusão deste registro?')">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button class="perigo">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

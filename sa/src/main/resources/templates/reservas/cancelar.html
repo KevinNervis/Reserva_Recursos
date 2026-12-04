@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Cancelar reserva')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Cancelar reserva</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <dl>
+        <dt>Recurso</dt><dd th:text="${reserva.recurso.descricao}"></dd>
+        <dt>Colaborador</dt><dd th:text="${reserva.colaborador.nome}"></dd>
+        <dt>Data</dt><dd th:text="${#temporals.format(reserva.data, 'dd/MM/yyyy')}"></dd>
+        <dt>Início</dt><dd th:text="${#temporals.format(reserva.horaInicial, 'HH:mm:ss')}"></dd>
+        <dt>Fim</dt><dd th:text="${#temporals.format(reserva.horaFinal, 'HH:mm:ss')}"></dd>
+    </dl>
+    <form class="campos" th:action="@{/reservas/cancelar/{id}(id=${reserva.id})}" method="post">
+        <input type="hidden" name="_method" value="PUT">
+        <label>Observação (opcional) <textarea name="observacao" maxlength="500" rows="3"></textarea></label>
+        <div class="acoes">
+            <button class="perigo">Confirmar cancelamento</button>
+            <a th:href="@{/reservas/{id}(id=${reserva.id})}">Voltar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

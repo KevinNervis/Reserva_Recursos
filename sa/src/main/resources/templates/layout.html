@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecalho(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Sistema de Reservas'">Sistema de Reservas</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header th:fragment="navegacao">
+    <nav aria-label="Navegação principal">
+        <a class="marca" th:href="@{/recursos}">Sistema de Reservas</a>
+        <a th:href="@{/recursos}">Recursos</a>
+        <a th:href="@{/usuarios}">Usuários</a>
+        <a th:href="@{/reservas}">Reservas</a>
+        <a th:href="@{/agenda}">Agenda</a>
+        <form th:action="@{/logout}" method="post"><button class="secundario">Sair</button></form>
+    </nav>
+</header>
+<div th:fragment="mensagens">
+    <p class="mensagem sucesso" role="status" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="mensagem erro" role="alert" th:if="${erro}" th:text="${erro}"></p>
+</div>
+<ul class="mensagem erro" role="alert" th:fragment="erros" th:if="${#fields.hasAnyErrors()}">
+    <li th:each="mensagem : ${#fields.allErrors()}" th:text="${mensagem}"></li>
+</ul>
+</body>
+</html>

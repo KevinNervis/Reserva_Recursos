@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Agenda')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Agenda</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <form class="campos" th:action="@{/agenda}" method="get">
+        <label>Recurso
+            <select name="recursoId" required>
+                <option value="">Selecione</option>
+                <option th:each="r : ${recursos}" th:value="${r.id}" th:text="${r.descricao}"
+                        th:selected="${r.id == recursoId}"></option>
+            </select>
+        </label>
+        <label>Data <input type="date" name="data" th:value="${data == null ? '' : data.toString()}" required></label>
+        <button>Consultar</button>
+    </form>
+    <section th:if="${agenda != null}" aria-label="Resultado da consulta">
+        <p th:if="${#lists.isEmpty(agenda)}">O recurso está disponível das 08h às 18h.</p>
+        <div class="tabela" th:unless="${#lists.isEmpty(agenda)}">
+            <table>
+                <thead><tr><th>Início</th><th>Fim</th><th>Colaborador</th><th>Disponibilidade</th></tr></thead>
+                <tbody><tr th:each="r : ${agenda}">
+                    <td th:text="${#temporals.format(r.horaInicial, 'HH:mm:ss')}"></td>
+                    <td th:text="${#temporals.format(r.horaFinal, 'HH:mm:ss')}"></td>
+                    <td th:text="${r.colaborador.nome}"></td>
+                    <td>Reservado</td>
+                </tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

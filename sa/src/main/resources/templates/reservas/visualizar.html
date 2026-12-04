@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Detalhes da reserva')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Detalhes da reserva</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <dl>
+        <dt>Recurso</dt><dd th:text="${reserva.recurso.descricao}"></dd>
+        <dt>Colaborador</dt><dd th:text="${reserva.colaborador.nome}"></dd>
+        <dt>Data</dt><dd th:text="${#temporals.format(reserva.data, 'dd/MM/yyyy')}"></dd>
+        <dt>Início</dt><dd th:text="${#temporals.format(reserva.horaInicial, 'HH:mm:ss')}"></dd>
+        <dt>Fim</dt><dd th:text="${#temporals.format(reserva.horaFinal, 'HH:mm:ss')}"></dd>
+    </dl>
+    <section th:if="${reserva.dataCancelamento != null}">
+        <h2>Cancelamento</h2>
+        <p>Cancelada em <span th:text="${#temporals.format(reserva.dataCancelamento, 'dd/MM/yyyy HH:mm:ss')}"></span>.</p>
+        <p th:if="${reserva.observacaoCancelamento}" th:text="${reserva.observacaoCancelamento}"></p>
+    </section>
+    <div class="acoes">
+        <a th:href="@{/reservas}">Voltar</a>
+        <a class="botao perigo" th:if="${podeCancelar}"
+           th:href="@{/reservas/cancelar/{id}(id=${reserva.id})}">Cancelar reserva</a>
+    </div>
+</main>
+</body>
+</html>

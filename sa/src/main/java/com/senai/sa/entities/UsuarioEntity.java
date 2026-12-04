@@ -1,23 +1,30 @@
 package com.senai.sa.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
-@Table(name = "USUARIO")
+@Table(name = "usuario")
 public class UsuarioEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nome")
+    @Column(nullable = false, length = 120)
     private String nome;
 
-    @Column(name = "email")
+    @Column(nullable = false, unique = true, length = 180)
     private String email;
 
-    @Column(name = "senha")
+    @Column(nullable = false, length = 60)
     private String senha;
+
+    @Column(nullable = false, unique = true, length = 40)
+    private String matricula;
+
+    @OneToMany(mappedBy = "colaborador")
+    private List<ReservaEntity> reservas = new ArrayList<>();
 
     public UsuarioEntity() {
     }
@@ -52,5 +59,17 @@ public class UsuarioEntity {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public void setMatricula(String matricula) {
+        this.matricula = matricula;
+    }
+
+    public List<ReservaEntity> getReservas() {
+        return reservas;
     }
 }

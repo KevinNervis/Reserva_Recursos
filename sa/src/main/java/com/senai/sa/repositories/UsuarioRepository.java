@@ -1,13 +1,18 @@
 package com.senai.sa.repositories;
 
-import com.senai.sa.entities.UsuarioEntity;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
-
+import com.senai.sa.entities.*;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
 import java.util.Optional;
+import java.util.List;
 
-@Repository
 public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Long> {
+    Optional<UsuarioEntity> findByEmailIgnoreCase(String email);
+    Optional<UsuarioEntity> findByMatricula(String matricula);
+    List<UsuarioEntity> findAllByOrderByNomeAsc();
 
-    Optional<UsuarioEntity> findByEmailAndSenha(String email, String senha);
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from UsuarioEntity u where u.id = :id")
+    Optional<UsuarioEntity> bloquear(@Param("id") Long id);
 }

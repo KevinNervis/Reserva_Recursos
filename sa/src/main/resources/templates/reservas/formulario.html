@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Nova reserva')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Nova reserva</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <p>Os recursos podem ser reservados todos os dias, das 08h às 18h.</p>
+    <form class="campos" th:action="@{/reservas}" th:object="${form}" method="post">
+        <ul th:replace="~{layout :: erros}"></ul>
+        <label>Colaborador
+            <select th:field="*{colaboradorId}" required>
+                <option value="">Selecione</option>
+                <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome + ' · ' + u.matricula}"></option>
+            </select>
+        </label>
+        <label>Recurso
+            <select th:field="*{recursoId}" required>
+                <option value="">Selecione</option>
+                <option th:each="r : ${recursos}" th:value="${r.id}" th:text="${r.descricao}"></option>
+            </select>
+        </label>
+        <label>Data <input type="date" th:field="*{data}" required></label>
+        <label>Início <input type="time" th:field="*{horaInicial}" min="08:00" max="18:00" step="1" required></label>
+        <label>Fim <input type="time" th:field="*{horaFinal}" min="08:00" max="18:00" step="1" required></label>
+        <div class="acoes"><button>Registrar</button> <a th:href="@{/reservas}">Voltar</a></div>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: cabecalho('Reservas')}"></head>
+<body>
+<header th:replace="~{layout :: navegacao}"></header>
+<main>
+    <h1>Reservas</h1>
+    <div th:replace="~{layout :: mensagens}"></div>
+    <a class="botao" th:href="@{/reservas/nova}">Nova reserva</a>
+    <p th:if="${#lists.isEmpty(reservas)}">Nenhuma reserva registrada.</p>
+    <div class="tabela" th:unless="${#lists.isEmpty(reservas)}">
+        <table>
+            <thead><tr><th>Recurso</th><th>Colaborador</th><th>Data</th><th>Início</th><th>Fim</th><th>Situação</th><th>Ações</th></tr></thead>
+            <tbody><tr th:each="r : ${reservas}">
+                <td th:text="${r.recurso.descricao}"></td>
+                <td th:text="${r.colaborador.nome}"></td>
+                <td th:text="${#temporals.format(r.data, 'dd/MM/yyyy')}"></td>
+                <td th:text="${#temporals.format(r.horaInicial, 'HH:mm:ss')}"></td>
+                <td th:text="${#temporals.format(r.horaFinal, 'HH:mm:ss')}"></td>
+                <td th:text="${r.dataCancelamento == null ? 'Não cancelada' : 'Cancelada'}"></td>
+                <td><a th:href="@{/reservas/{id}(id=${r.id})}">Visualizar</a></td>
+            </tr></tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
