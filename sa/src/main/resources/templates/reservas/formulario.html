@@ -18,13 +18,20 @@
         <label>Recurso
             <select th:field="*{recursoId}" required>
                 <option value="">Selecione</option>
-                <option th:each="r : ${recursos}" th:value="${r.id}" th:text="${r.descricao}"></option>
+                <optgroup label="Mais usados" th:unless="${selecaoRecursos.maisUsados().isEmpty()}">
+                    <option th:each="r : ${selecaoRecursos.maisUsados()}" th:value="${r.id}"
+                            th:text="${r.descricao}"></option>
+                </optgroup>
+                <optgroup label="Demais recursos" th:unless="${selecaoRecursos.demais().isEmpty()}">
+                    <option th:each="r : ${selecaoRecursos.demais()}" th:value="${r.id}"
+                            th:text="${r.descricao}"></option>
+                </optgroup>
             </select>
         </label>
         <label>Data <input type="date" th:field="*{data}" required></label>
         <label>Início <input type="time" th:field="*{horaInicial}" min="08:00" max="18:00" step="1" required></label>
         <label>Fim <input type="time" th:field="*{horaFinal}" min="08:00" max="18:00" step="1" required></label>
-        <div class="acoes"><button>Registrar</button> <a th:href="@{/reservas}">Voltar</a></div>
+        <div class="acoes"><button>Registrar</button> <a class="botao secundario" th:href="@{/reservas}">Voltar</a></div>
     </form>
 </main>
 </body>

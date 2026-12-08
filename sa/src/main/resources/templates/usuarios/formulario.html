@@ -16,7 +16,7 @@
         <label>Senha <input type="password" name="senha" minlength="5" maxlength="72"
                            autocomplete="new-password" th:required="${form.id == null}"></label>
         <small th:if="${form.id != null}">Deixe a senha em branco para manter a senha atual.</small>
-        <div class="acoes"><button>Salvar</button> <a th:href="@{/usuarios}">Voltar</a></div>
+        <div class="acoes"><button>Salvar</button> <a class="botao secundario" th:href="@{/usuarios}">Voltar</a></div>
     </form>
 </main>
 </body>

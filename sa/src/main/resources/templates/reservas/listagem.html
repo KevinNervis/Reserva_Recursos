@@ -18,7 +18,7 @@
                 <td th:text="${#temporals.format(r.horaInicial, 'HH:mm:ss')}"></td>
                 <td th:text="${#temporals.format(r.horaFinal, 'HH:mm:ss')}"></td>
                 <td th:text="${r.dataCancelamento == null ? 'Não cancelada' : 'Cancelada'}"></td>
-                <td><a th:href="@{/reservas/{id}(id=${r.id})}">Visualizar</a></td>
+                <td><a class="botao secundario" th:href="@{/reservas/{id}(id=${r.id})}">Visualizar</a></td>
             </tr></tbody>
         </table>
     </div>

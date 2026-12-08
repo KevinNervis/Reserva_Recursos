@@ -17,7 +17,7 @@
                     <td th:text="${item.descricao}"></td>
                     <td th:text="${item.tipo.rotulo}"></td>
                     <td class="acoes">
-                        <a th:href="@{/recursos/editar/{id}(id=${item.id})}">Editar</a>
+                        <a class="botao secundario" th:href="@{/recursos/editar/{id}(id=${item.id})}">Editar</a>
                         <form th:action="@{/recursos/{id}(id=${item.id})}" method="post"
                               onsubmit="return confirm('Confirma a exclusão deste registro?')">
                             <input type="hidden" name="_method" value="DELETE">

@@ -19,7 +19,7 @@
         <p th:if="${reserva.observacaoCancelamento}" th:text="${reserva.observacaoCancelamento}"></p>
     </section>
     <div class="acoes">
-        <a th:href="@{/reservas}">Voltar</a>
+        <a class="botao secundario" th:href="@{/reservas}">Voltar</a>
         <a class="botao perigo" th:if="${podeCancelar}"
            th:href="@{/reservas/cancelar/{id}(id=${reserva.id})}">Cancelar reserva</a>
     </div>

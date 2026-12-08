@@ -26,7 +26,7 @@ public class RecursoController {
 
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("itens", service.obter());
+        model.addAttribute("itens", service.obterEmOrdemAlfabetica());
         return "recursos/listagem";
     }
 

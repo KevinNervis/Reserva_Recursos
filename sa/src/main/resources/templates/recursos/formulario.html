@@ -17,7 +17,7 @@
                 <option th:each="tipo : ${tipos}" th:value="${tipo}" th:text="${tipo.rotulo}"></option>
             </select>
         </label>
-        <div class="acoes"><button>Salvar</button> <a th:href="@{/recursos}">Voltar</a></div>
+        <div class="acoes"><button>Salvar</button> <a class="botao secundario" th:href="@{/recursos}">Voltar</a></div>
     </form>
 </main>
 </body>

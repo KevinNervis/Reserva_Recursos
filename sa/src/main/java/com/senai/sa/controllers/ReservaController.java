@@ -90,7 +90,7 @@ public class ReservaController {
     public String agenda(@RequestParam(required = false) Long recursoId,
                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data,
                          Model model) {
-        model.addAttribute("recursos", recursos.obter());
+        model.addAttribute("selecaoRecursos", recursos.obterParaSelecao());
         model.addAttribute("recursoId", recursoId);
         model.addAttribute("data", data);
         if (recursoId != null && data != null) {
@@ -107,7 +107,7 @@ public class ReservaController {
 
     private String formulario(Model model) {
         model.addAttribute("usuarios", usuarios.obter());
-        model.addAttribute("recursos", recursos.obter());
+        model.addAttribute("selecaoRecursos", recursos.obterParaSelecao());
         return "reservas/formulario";
     }
 }

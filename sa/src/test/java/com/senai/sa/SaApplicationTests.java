@@ -251,6 +251,25 @@ class SaApplicationTests {
         assertThat(recursos.obter()).extracting(RecursoDto::getId).containsExactly(projetor, quadro, sala);
     }
 
+    @Test
+    void selecaoLimitaRankingEReordenaOsGruposAposNovoUso() {
+        Long mouse = criarRecurso("mouse", TipoRecurso.EQUIPAMENTO);
+        for (int numero = 1; numero <= 10; numero++) {
+            Long recurso = criarRecurso("Sala %02d".formatted(numero), TipoRecurso.ESPACO);
+            reservas.cadastrar(reserva(ana, recurso, amanha, 9, 10));
+        }
+        Long primeira = reservas.cadastrar(reserva(ana, mouse, amanha, 9, 10));
+        assertThat(recursos.obterParaSelecao().maisUsados()).hasSize(10);
+        assertThat(recursos.obterParaSelecao().demais()).extracting(RecursoDto::getDescricao)
+                .containsExactly("Projetor", "Sala", "Sala 10");
+
+        reservas.cancelar(primeira, "");
+        assertThat(recursos.obterParaSelecao().maisUsados()).extracting(RecursoDto::getDescricao)
+                .hasSize(10).startsWith("Sala 01").endsWith("Sala 10");
+        assertThat(recursos.obterParaSelecao().demais()).extracting(RecursoDto::getDescricao)
+                .containsExactly("mouse", "Projetor", "Sala");
+    }
+
     private boolean tentarReservar(Long usuario, CountDownLatch prontas, CountDownLatch iniciar)
             throws InterruptedException {
         prontas.countDown();

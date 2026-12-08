@@ -10,8 +10,14 @@
         <label>Recurso
             <select name="recursoId" required>
                 <option value="">Selecione</option>
-                <option th:each="r : ${recursos}" th:value="${r.id}" th:text="${r.descricao}"
-                        th:selected="${r.id == recursoId}"></option>
+                <optgroup label="Mais usados" th:unless="${selecaoRecursos.maisUsados().isEmpty()}">
+                    <option th:each="r : ${selecaoRecursos.maisUsados()}" th:value="${r.id}"
+                            th:text="${r.descricao}" th:selected="${r.id == recursoId}"></option>
+                </optgroup>
+                <optgroup label="Demais recursos" th:unless="${selecaoRecursos.demais().isEmpty()}">
+                    <option th:each="r : ${selecaoRecursos.demais()}" th:value="${r.id}"
+                            th:text="${r.descricao}" th:selected="${r.id == recursoId}"></option>
+                </optgroup>
             </select>
         </label>
         <label>Data <input type="date" name="data" th:value="${data == null ? '' : data.toString()}" required></label>

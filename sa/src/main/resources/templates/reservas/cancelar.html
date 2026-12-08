@@ -18,7 +18,7 @@
         <label>Observação (opcional) <textarea name="observacao" maxlength="500" rows="3"></textarea></label>
         <div class="acoes">
             <button class="perigo">Confirmar cancelamento</button>
-            <a th:href="@{/reservas/{id}(id=${reserva.id})}">Voltar</a>
+            <a class="botao secundario" th:href="@{/reservas/{id}(id=${reserva.id})}">Voltar</a>
         </div>
     </form>
 </main>
